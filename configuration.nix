@@ -104,11 +104,21 @@
       ipv4 = {
         method = "auto";
         ignore-auto-dns = true;
+        dns = [
+          "9.9.9.9"
+          "149.112.112.112"
+        ];
+        dns-search = [ "~." ];
       };
 
       ipv6 = {
         method = "auto";
         ignore-auto-dns = true;
+        dns = [
+          "2620:fe::fe"
+          "2620:fe::9"
+        ];
+        dns-search = [ "~." ];
       };
     };
   };
@@ -168,7 +178,7 @@
         "2620:fe::9#dns.quad9.net"
       ];
 
-      DNSSEC = "true";
+      # DNSSEC = "true";
       DNSOverTLS = "true";
 
       # Route all normal DNS queries through Quad9.
@@ -205,7 +215,7 @@
     description = "ig";
 
     extraGroups = [
-      "libvirtd" # for the virtualisation
+      # "libvirtd" # for the virtualisation
       "networkmanager"
       "wheel"
     ];
@@ -225,8 +235,8 @@
 };
 
   # Virtualisation
-  virtualisation.libvirtd.enable = true;
-  programs.virt-manager.enable = true;
+  # virtualisation.libvirtd.enable = true;
+  # programs.virt-manager.enable = true;
 
   # Desktop
 
